@@ -14,7 +14,9 @@
 Try {
 	# NOTE - click licensing v9 requires to copy AdskLicensingSDK_9.dll, AdskIdentitySDK.config, and AdskIdentitySDK.dll to PowerShell execution folder C:\Windows\System32\WindowsPowerShell\v1.0 before Powershell runtime starts
 
-	[System.Reflection.Assembly]::LoadFrom('C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Autodesk.Connectivity.WebServices.dll')
+	# NOTE - validated for Vault 2026 with Windows PowerShell 5.1 (.NET Framework 4.8) only. Adjust the SDK location here (or set $VaultSdkBinPath before running).
+	if (-not $VaultSdkBinPath) { $VaultSdkBinPath = "$env:ProgramFiles\Autodesk\Autodesk Vault 2026 SDK\bin\x64" }
+	[System.Reflection.Assembly]::LoadFrom("$VaultSdkBinPath\Autodesk.Connectivity.WebServices.dll")
 	$serverID = New-Object Autodesk.Connectivity.WebServices.ServerIdentities
 	$serverID.DataServer = "<ServerName or IP>"
 	$serverID.FileServer = "<ServerName or IP>"
@@ -29,7 +31,7 @@ Try {
 
 	#region ExecuteInVault
 	Try {
-		[System.Reflection.Assembly]::LoadFrom('C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Autodesk.DataManagement.Client.Framework.Vault.dll')
+		[System.Reflection.Assembly]::LoadFrom("$VaultSdkBinPath\Autodesk.DataManagement.Client.Framework.Vault.dll")
 		[System.Enum]$AuthFlag = [Autodesk.DataManagement.Client.Framework.Vault.Currency.Connections.AuthenticationFlags]::Standard
 		$UsrID = $vault.AdminService.Session.User.Id		
 		$vaultConnection = New-Object Autodesk.DataManagement.Client.Framework.Vault.Currency.Connections.Connection($vault, $VaultName, $UsrID, $serverID, $AuthFlag )

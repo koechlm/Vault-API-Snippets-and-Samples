@@ -28,6 +28,8 @@
     <AssemblyVersion>32.0.71.0</AssemblyVersion>
     <FileVersion>32.0.71.0</FileVersion>
     <Platforms>x64</Platforms>
+    <VaultSdkReferencePrivate>false</VaultSdkReferencePrivate>
+    <VaultSdkAssemblyDir>$(VaultSdkBinDir)</VaultSdkAssemblyDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -44,25 +46,16 @@
 
   <ItemGroup>
     <!--
-      Vault SDK references: consumers must have Autodesk Vault 2027 SDK installed.
-      Private=false ensures these DLLs are NOT bundled in the NuGet package.
+      Vault SDK references: consumers must have the matching Autodesk Vault SDK installed.
+      Not copied to the output, so the DLLs are NOT bundled in the NuGet package.
+      Paths come from Directory.Build.props / Vault.Sdk.targets.
     -->
-    <Reference Include="Autodesk.Connectivity.WebServices">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Autodesk.Connectivity.WebServices.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.WebServices.WCF">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Autodesk.Connectivity.WebServices.WCF.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Autodesk.DataManagement.Client.Framework.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework.Vault">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Autodesk.DataManagement.Client.Framework.Vault.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices.WCF" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework.Vault" />
   </ItemGroup>
+
+  <Import Project="..\..\..\Vault.Sdk.targets" />
 
 </Project>

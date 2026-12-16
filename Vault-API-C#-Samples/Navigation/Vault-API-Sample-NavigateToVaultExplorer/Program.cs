@@ -20,7 +20,7 @@ namespace Vault_API_Sample_NavigateToVaultExplorer
     {
         // Used only by the commented direct Process.Start approach below. Prefer OpenAcrFileViaShellAssociation
         // so Windows uses the registered .acr handler (see Developer Guide and Navigation/README.md).
-        private const string VAULT_EXPLORER_PATH = @"C:\Program Files\Autodesk\Vault Client 2026\Explorer\Connectivity.VaultPro.exe";
+        private const string VAULT_EXPLORER_PATH = @"C:\Program Files\Autodesk\Vault Client 2027\Explorer\Connectivity.VaultPro.exe";
 
         static void Main(string[] args)
         {

@@ -6,10 +6,15 @@
     Override per build with: dotnet build -p:VaultSdkYear=2027
   -->
   <PropertyGroup>
-    <VaultSdkYear Condition="'$(VaultSdkYear)' == ''">2026</VaultSdkYear>
+    <VaultSdkYear Condition="'$(VaultSdkYear)' == ''">2027</VaultSdkYear>
     <VaultSdkDir>$(ProgramW6432)\Autodesk\Autodesk Vault $(VaultSdkYear) SDK\</VaultSdkDir>
     <VaultSdkBinDir>$(VaultSdkDir)bin\x64\</VaultSdkBinDir>
     <VaultSdkCoreDir>$(VaultSdkBinDir)core\</VaultSdkCoreDir>
+    <!-- Version of the DevExpress assemblies shipped with the SDK (DevExpress.Utils.v$(VaultSdkDevExpressVersion).dll) -->
+    <VaultSdkDevExpressVersion Condition="'$(VaultSdkYear)' == '2026'">24.1</VaultSdkDevExpressVersion>
+    <VaultSdkDevExpressVersion Condition="'$(VaultSdkYear)' == '2027'">26.1</VaultSdkDevExpressVersion>
+    <!-- Folder the VaultSdkAssembly items are resolved from. .NET (Core) projects use the default; net48 projects set it to $(VaultSdkBinDir). -->
+    <VaultSdkAssemblyDir Condition="'$(VaultSdkAssemblyDir)' == ''">$(VaultSdkCoreDir)</VaultSdkAssemblyDir>
   </PropertyGroup>
 
 </Project>

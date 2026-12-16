@@ -1,6 +1,6 @@
 # Autodesk Vault API - Developer Onboarding Guide
 
-**Version:** 2026 (API 31.0.84.0)  
+**Version:** 2027 (API 32.x); PowerShell samples validated for 2026 (API 31.x) only  
 **Author:** Markus Koechl  
 **Copyright:** © Autodesk 2025
 
@@ -41,17 +41,19 @@ The Autodesk Vault API provides programmatic access to Vault Professional, enabl
 
 ### Required Software
 
-1. **Autodesk Vault Professional 2026** (Client and/or Server)
-2. **Autodesk Vault 2026 SDK** (installed with Vault Client)
+1. **Autodesk Vault Professional 2027** (Client and/or Server)
+2. **Autodesk Vault 2027 SDK** (installed with Vault Client)
 3. **Development Environment:**
-   - **C#:** Visual Studio 2022 or later
+   - **C#:** Visual Studio 2026 or later with the .NET 10 SDK
    - **PowerShell:** PowerShell 5.1 or PowerShell 7.x
 
 ### SDK Location
 
 The Vault SDK assemblies are located at:
-- **x64 Assemblies:** `C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\`
-- **Core Assemblies (for .NET Core/PowerShell 7):** `C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Core\`
+- **x64 Assemblies (.NET Framework 4.8):** `C:\Program Files\Autodesk\Autodesk Vault 2027 SDK\bin\x64\`
+- **Core Assemblies (.NET 10):** `C:\Program Files\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Core\`
+
+The C# samples read the SDK location from `Directory.Build.props` (`VaultSdkYear`) and `Vault.Sdk.targets`. Keep the SDK folder of each release on its latest update. The 2026 samples live on branch `2026.4`.
 
 ### Key Assemblies
 
@@ -1126,6 +1128,7 @@ All code samples are for educational and demonstration purposes. Always test in 
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 32.x | 2026 | Vault 2027 API samples; all C# samples on .NET 10 and shared SDK props |
 | 31.0.84.0 | 2025 | Vault 2026 API samples |
 
 ---

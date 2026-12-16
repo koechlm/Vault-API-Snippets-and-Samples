@@ -4,7 +4,7 @@ Helper class to manage Autodesk Vault file properties including updates and sync
 
 ## Prerequisites
 
-- **Autodesk Vault 2026 SDK** must be installed (assemblies are referenced from the SDK installation path)
+- **Autodesk Vault 2027 SDK** must be installed (assemblies are referenced from the SDK installation path)
 - **.NET Framework 4.8**
 - **x64 platform target**
 

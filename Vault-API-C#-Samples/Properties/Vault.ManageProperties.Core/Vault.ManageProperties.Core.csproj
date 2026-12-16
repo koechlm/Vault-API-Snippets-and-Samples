@@ -13,10 +13,10 @@
     <Version>2027.0.0</Version>
     <Authors>Markus Koechl</Authors>
     <Company>Autodesk</Company>
-    <Product>Autodesk Vault Professional - ManageProperties Helper (.NET 8)</Product>
-    <Description>Helper class to manage Autodesk Vault file properties including updates and synchronization using the filestore service. This is the .NET 8 build targeting the Vault 2027 SDK Core assemblies. Provides optimized methods for updating file properties, synchronizing properties between Vault and CAD files, and converting property values between different formats. Requires the Autodesk Vault 2027 SDK to be installed.</Description>
+    <Product>Autodesk Vault Professional - ManageProperties Helper (.NET 10)</Product>
+    <Description>Helper class to manage Autodesk Vault file properties including updates and synchronization using the filestore service. This is the .NET 10 build targeting the Vault 2027 SDK Core assemblies. Provides optimized methods for updating file properties, synchronizing properties between Vault and CAD files, and converting property values between different formats. Requires the Autodesk Vault 2027 SDK to be installed.</Description>
     <Copyright>Copyright © Autodesk 2025, Markus Koechl, Dave Mink, Doug Redmond</Copyright>
-    <PackageTags>Autodesk;Vault;Properties;Sync;PropertySync;ManageProperties;VaultAPI;dotnet8;core</PackageTags>
+    <PackageTags>Autodesk;Vault;Properties;Sync;PropertySync;ManageProperties;VaultAPI;dotnet10;core</PackageTags>
     <RepositoryUrl>https://github.com/koechlm/Vault-API-Snippets-and-Samples</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -28,6 +28,7 @@
     <AssemblyVersion>32.0.71.0</AssemblyVersion>
     <FileVersion>32.0.71.0</FileVersion>
     <Platforms>x64</Platforms>
+    <VaultSdkReferencePrivate>false</VaultSdkReferencePrivate>
   </PropertyGroup>
 
   <ItemGroup>
@@ -44,26 +45,16 @@
 
   <ItemGroup>
     <!--
-      Vault SDK Core references: consumers must have Autodesk Vault 2027 SDK installed.
-      The Core subdirectory contains .NET 8 builds of the SDK assemblies.
-      Private=false ensures these DLLs are NOT bundled in the NuGet package.
+      Vault SDK references: consumers must have the matching Autodesk Vault SDK installed.
+      Not copied to the output, so the DLLs are NOT bundled in the NuGet package.
+      Paths come from Directory.Build.props / Vault.Sdk.targets.
     -->
-    <Reference Include="Autodesk.Connectivity.WebServices">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Core\Autodesk.Connectivity.WebServices.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.WebServices.WCF">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Core\Autodesk.Connectivity.WebServices.WCF.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Core\Autodesk.DataManagement.Client.Framework.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework.Vault">
-      <HintPath>$(ProgramW6432)\Autodesk\Autodesk Vault 2027 SDK\bin\x64\Core\Autodesk.DataManagement.Client.Framework.Vault.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices.WCF" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework.Vault" />
   </ItemGroup>
+
+  <Import Project="..\..\..\Vault.Sdk.targets" />
 
 </Project>

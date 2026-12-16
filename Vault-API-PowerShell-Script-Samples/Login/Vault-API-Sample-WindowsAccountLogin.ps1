@@ -19,9 +19,11 @@
 		# 	add the Ijwhost.dll to the folder as well
 
 		# PowerShell 5.1
-		[System.Reflection.Assembly]::LoadFrom('C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Autodesk.Connectivity.WebServices.dll')
+		# NOTE - validated for Vault 2026 with Windows PowerShell 5.1 (.NET Framework 4.8) only. Adjust the SDK location here (or set $VaultSdkBinPath before running).
+		if (-not $VaultSdkBinPath) { $VaultSdkBinPath = "$env:ProgramFiles\Autodesk\Autodesk Vault 2026 SDK\bin\x64" }
+		[System.Reflection.Assembly]::LoadFrom("$VaultSdkBinPath\Autodesk.Connectivity.WebServices.dll")
 		# PowerShell 7.x
-		# [System.Reflection.Assembly]::LoadFrom('C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Core\Autodesk.Connectivity.WebServices.dll')
+		# [System.Reflection.Assembly]::LoadFrom("$VaultSdkBinPath\Core\Autodesk.Connectivity.WebServices.dll")
 
 		$serverID = New-Object Autodesk.Connectivity.WebServices.ServerIdentities
 			$serverID.DataServer = "<ServerName or IP>"

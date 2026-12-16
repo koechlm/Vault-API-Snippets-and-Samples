@@ -55,7 +55,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vault-API-Sample-NavigateTo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vault-API-Sample-NavigateToVaultThinClient", "Vault-API-C#-Samples\Navigation\Vault-API-Sample-NavigateToVaultThinClient\Vault-API-Sample-NavigateToVaultThinClient.csproj", "{A15C7CA7-BD09-49F2-944C-3CD0D3FEC700}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorld", "..\..\..\..\..\Program Files\Autodesk\Autodesk Vault 2026 SDK\VS22\CSharp\HelloWorld\HelloWorld\HelloWorld.csproj", "{609E8758-ED6F-B454-711D-FF6AC13210FB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorld", "..\..\..\..\..\Program Files\Autodesk\Autodesk Vault 2027 SDK\VS22\CSharp\HelloWorld\HelloWorld\HelloWorld.csproj", "{609E8758-ED6F-B454-711D-FF6AC13210FB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vault-API-Sample-LogOnUsingDialog", "Vault-API-C#-Samples\Login\Vault-API-Sample-LogOnUsingDialog\Vault-API-Sample-LogOnUsingDialog.csproj", "{91D9C8D3-F0CC-438D-9AFA-7A99F055BA70}"
 EndProject

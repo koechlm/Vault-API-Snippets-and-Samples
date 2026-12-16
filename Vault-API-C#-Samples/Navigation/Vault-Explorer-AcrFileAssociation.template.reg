@@ -2,7 +2,7 @@
 ;
 ; BEFORE MERGING:
 ; 1. Back up the registry (e.g. export HKCR\.acr and HKCR\ACR_auto_file).
-; 2. Replace "Vault Client 2026" with your installed Vault client year/path if different.
+; 2. Replace "Vault Client 2027" with your installed Vault client year/path if different.
 ; 3. Requires administrator rights to merge into HKEY_CLASSES_ROOT.
 ;
 ; Non-admin alternative: right-click any .acr file -> Open with -> Autodesk Vault -> Always use this app.
@@ -16,8 +16,8 @@ Windows Registry Editor Version 5.00
 @="ACR_auto_file"
 
 [HKEY_CLASSES_ROOT\ACR_auto_file\shell\open\command]
-@="\"C:\\Program Files\\Autodesk\\Vault Client 2026\\Explorer\\Connectivity.VaultPro.exe\" \"%1\""
+@="\"C:\\Program Files\\Autodesk\\Vault Client 2027\\Explorer\\Connectivity.VaultPro.exe\" \"%1\""
 
 ; Optional: uncomment if navigation still fails after the keys above are correct (some Vault 2021+ installs).
 ; [HKEY_CLASSES_ROOT\Applications\Connectivity.VaultPro.exe\shell\open\command]
-; @="\"C:\\Program Files\\Autodesk\\Vault Client 2026\\Explorer\\Connectivity.VaultPro.exe\" \"%1\""
+; @="\"C:\\Program Files\\Autodesk\\Vault Client 2027\\Explorer\\Connectivity.VaultPro.exe\" \"%1\""

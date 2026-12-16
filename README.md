@@ -1,6 +1,6 @@
 # Vault API Snippets & Samples
 
-Sample code and reusable helpers for the **Autodesk Vault .NET API** (Vault Professional 2026/2027). The repository is organized as a Visual Studio solution with focused examples you can open, build, and adapt for your own integrations.
+Sample code and reusable helpers for the **Autodesk Vault .NET API** (Vault Professional 2027; the 2026 release is maintained on branch [`2026.4`](../../tree/2026.4)). The repository is organized as a Visual Studio solution with focused examples you can open, build, and adapt for your own integrations.
 
 ## Getting Started
 
@@ -8,10 +8,10 @@ If you are new to Vault API development, start with **[Developer Guide.md](Devel
 
 ### Prerequisites
 
-- Autodesk Vault Professional 2026/2027 (client and/or server)
-- Autodesk Vault SDK 2026/2027 (installer is available within the Vault client's program folders)
+- Autodesk Vault Professional 2027 (client and/or server)
+- Autodesk Vault 2027 SDK (installer is available within the Vault client's program folders). The SDK location is configured once in `Directory.Build.props` (`VaultSdkYear`); `C:\Program Files\Autodesk\Autodesk Vault 2027 SDK` must hold the latest 2027 update.
 - Visual Studio 2026 or later
-- .NET Framework 4.8, .NET Core 10
+- .NET 10 SDK (all C# samples target `net10.0-windows`; the `Vault.ManageProperties` NuGet helper also ships a .NET Framework 4.8 build)
 
 Open `Vault-API-Snippets-&-Samples.sln` in Visual Studio, set a sample project as the startup project, update connection settings in `App.config` or the sample code, and run.
 
@@ -45,7 +45,7 @@ Most console samples follow the same pattern: connect to Vault, perform one focu
 
 `Vault-API-PowerShell-Script-Samples/` contains complementary scripts for login, search, items, jobs, admin tasks, and ECO creation. A script template is included under `_Templates/` to help you build new samples quickly.
 
-PowerShell scripts are deprecated, as .NET Core/PowerShell 7.2+  no longer allows to simply connect to Vault. The existing scripts require PowerShell 5.
+PowerShell scripts are deprecated, as .NET Core/PowerShell 7.2+  no longer allows to simply connect to Vault. The existing scripts are validated for **Vault 2026 with Windows PowerShell 5.1 (.NET Framework 4.8) only** and are not validated against 2027 or PowerShell 7. Each script defines the SDK location in `$VaultSdkBinPath` at the top (default: the 2026 SDK); override it to point to another SDK. Branch [`2026.4`](../../tree/2026.4) is the reference for the 2026 samples.
 
 ## Additional Resources
 

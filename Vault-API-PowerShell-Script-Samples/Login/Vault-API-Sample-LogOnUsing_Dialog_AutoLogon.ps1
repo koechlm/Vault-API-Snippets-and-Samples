@@ -14,8 +14,10 @@
 
 		# NOTE - click licensing v9 requires to copy AdskLicensingSDK_9.dll, AdskIdentitySDK.config, and AdskIdentitySDK.dll to PowerShell execution folder C:\Windows\System32\WindowsPowerShell\v1.0 before Powershell runtime starts
 
-		Add-Type -Path "C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Autodesk.Connectivity.WebServices.dll"
-		Add-Type -Path "C:\Program Files\Autodesk\Autodesk Vault 2026 SDK\bin\x64\Autodesk.DataManagement.Client.Framework.Vault.Forms.dll"
+		# NOTE - validated for Vault 2026 with Windows PowerShell 5.1 (.NET Framework 4.8) only. Adjust the SDK location here (or set $VaultSdkBinPath before running).
+		if (-not $VaultSdkBinPath) { $VaultSdkBinPath = "$env:ProgramFiles\Autodesk\Autodesk Vault 2026 SDK\bin\x64" }
+		Add-Type -Path "$VaultSdkBinPath\Autodesk.Connectivity.WebServices.dll"
+		Add-Type -Path "$VaultSdkBinPath\Autodesk.DataManagement.Client.Framework.Vault.Forms.dll"
 
 		$settings = New-Object Autodesk.DataManagement.Client.Framework.Vault.Forms.Settings.LoginSettings 
 		$settings.PersistenceKey = "AlwaysTheSameKey"
