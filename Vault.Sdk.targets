@@ -1,0 +1,26 @@
+<Project>
+
+  <!--
+    Shared Vault SDK references for SDK-style (.NET) projects. Import at the END of the project file.
+
+    Usage in a project:
+      <ItemGroup>
+        <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices" />
+        ...
+      </ItemGroup>
+      <PropertyGroup><VaultSdkCopyRuntime>true</VaultSdkCopyRuntime></PropertyGroup>   (optional, for apps that connect with licensing)
+      <Import Project="$(MSBuildThisFileDirectory)Vault.Sdk.targets" />   (adjust relative path)
+
+    Paths come from Directory.Build.props (VaultSdkCoreDir).
+  -->
+  <ItemGroup>
+    <Reference Include="@(VaultSdkAssembly->'$(VaultSdkCoreDir)%(Identity).dll')" />
+  </ItemGroup>
+
+  <!-- Licensing, identity and WCF runtime files that must sit next to the executable. -->
+  <ItemGroup Condition="'$(VaultSdkCopyRuntime)' == 'true'">
+    <Content Include="$(VaultSdkCoreDir)AdskLicensingSDK_*.dll;$(VaultSdkCoreDir)AdskIdentitySDK.dll;$(VaultSdkCoreDir)AdskIdentitySDK.config;$(VaultSdkCoreDir)Ijwhost.dll;$(VaultSdkCoreDir)System.ServiceModel.*.dll"
+             Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

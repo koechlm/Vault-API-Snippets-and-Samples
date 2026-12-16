@@ -1,0 +1,15 @@
+<Project>
+
+  <!--
+    Central Vault SDK location for all projects in this repository.
+    Each "Autodesk Vault <year> SDK" folder holds the latest update of that release.
+    Override per build with: dotnet build -p:VaultSdkYear=2027
+  -->
+  <PropertyGroup>
+    <VaultSdkYear Condition="'$(VaultSdkYear)' == ''">2026</VaultSdkYear>
+    <VaultSdkDir>$(ProgramW6432)\Autodesk\Autodesk Vault $(VaultSdkYear) SDK\</VaultSdkDir>
+    <VaultSdkBinDir>$(VaultSdkDir)bin\x64\</VaultSdkBinDir>
+    <VaultSdkCoreDir>$(VaultSdkBinDir)core\</VaultSdkCoreDir>
+  </PropertyGroup>
+
+</Project>
