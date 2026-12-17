@@ -11,10 +11,14 @@
       <PropertyGroup><VaultSdkCopyRuntime>true</VaultSdkCopyRuntime></PropertyGroup>   (optional, for apps that connect with licensing)
       <Import Project="$(MSBuildThisFileDirectory)Vault.Sdk.targets" />   (adjust relative path)
 
-    Paths come from Directory.Build.props (VaultSdkCoreDir).
+    Paths come from Directory.Build.props (VaultSdkAssemblyDir, VaultSdkCoreDir).
   -->
-  <ItemGroup>
-    <Reference Include="@(VaultSdkAssembly->'$(VaultSdkCoreDir)%(Identity).dll')" />
+  <!-- VaultSdkReferencePrivate=false: do not copy the SDK assemblies to the output (job extensions, NuGet helper libraries). -->
+  <ItemGroup Condition="'$(VaultSdkReferencePrivate)' != 'false'">
+    <Reference Include="@(VaultSdkAssembly->'$(VaultSdkAssemblyDir)%(Identity).dll')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VaultSdkReferencePrivate)' == 'false'">
+    <Reference Include="@(VaultSdkAssembly->'$(VaultSdkAssemblyDir)%(Identity).dll')" Private="false" />
   </ItemGroup>
 
   <!-- Licensing, identity and WCF runtime files that must sit next to the executable. -->
