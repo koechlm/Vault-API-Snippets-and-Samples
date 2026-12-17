@@ -8,88 +8,29 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Platforms>x64</Platforms>
+    <VaultSdkCopyRuntime>true</VaultSdkCopyRuntime>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="Autodesk.Connectivity.Explorer.Extensibility">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.Explorer.Extensibility.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.Explorer.ExtensibilityTools">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.Explorer.ExtensibilityTools.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.Extensibility.Framework">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.Extensibility.Framework.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.IDServicesWrapper">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.IDServicesWrapper.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.JobProcessor.Extensibility">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.JobProcessor.Extensibility.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.LicenseWrapper">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.LicenseWrapper.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.WebServices">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.WebServices.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.Connectivity.WebServices.WCF">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.Connectivity.WebServices.WCF.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.DataManagement.Client.Framework.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework.Forms">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.DataManagement.Client.Framework.Forms.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework.Vault">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.DataManagement.Client.Framework.Vault.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Autodesk.DataManagement.Client.Framework.Vault.Forms">
-      <HintPath>$(VaultSdkCoreDir)Autodesk.DataManagement.Client.Framework.Vault.Forms.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="DevExpress.Utils.v$(VaultSdkDevExpressVersion)">
-      <HintPath>$(VaultSdkCoreDir)DevExpress.Utils.v$(VaultSdkDevExpressVersion).dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Extensions.ObjectPool">
-      <HintPath>$(VaultSdkCoreDir)Microsoft.Extensions.ObjectPool.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Reflection.MetadataLoadContext">
-      <HintPath>$(VaultSdkCoreDir)System.Reflection.MetadataLoadContext.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ServiceModel.Http">
-      <HintPath>$(VaultSdkCoreDir)System.ServiceModel.Http.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ServiceModel.Primitives">
-      <HintPath>$(VaultSdkCoreDir)System.ServiceModel.Primitives.dll</HintPath>
-    </Reference>
+    <VaultSdkAssembly Include="Autodesk.Connectivity.Explorer.Extensibility" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.Explorer.ExtensibilityTools" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.Extensibility.Framework" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.IDServicesWrapper" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.JobProcessor.Extensibility" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.LicenseWrapper" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices" />
+    <VaultSdkAssembly Include="Autodesk.Connectivity.WebServices.WCF" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework.Forms" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework.Vault" />
+    <VaultSdkAssembly Include="Autodesk.DataManagement.Client.Framework.Vault.Forms" />
+    <VaultSdkAssembly Include="DevExpress.Utils.v$(VaultSdkDevExpressVersion)" />
+    <VaultSdkAssembly Include="Microsoft.Extensions.ObjectPool" />
+    <VaultSdkAssembly Include="System.Reflection.MetadataLoadContext" />
+    <VaultSdkAssembly Include="System.ServiceModel.Http" />
+    <VaultSdkAssembly Include="System.ServiceModel.Primitives" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="AdskIdentitySDK.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="AdskIdentitySDK.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="AdskLicensingSDK_9.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Ijwhost.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+  <Import Project="..\..\..\Vault.Sdk.targets" />
 
 </Project>

@@ -17,7 +17,6 @@ using DevExpress.Skins;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using Autodesk.DataManagement.Client.Framework.Vault.Forms.Settings;
-using DevExpress.Mvvm.Native;
 using Autodesk.DataManagement.Client.Framework.Vault.Forms.Results;
 using Autodesk.DataManagement.Client.Framework.Forms.Interfaces;
 using DevExpress.XtraPrinting.Native;

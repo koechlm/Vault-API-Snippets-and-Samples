@@ -18,6 +18,12 @@ If every link starts **another** Vault Explorer window, or Windows reports that 
 
 The Explorer navigation sample opens generated `.acr` files through the **same Windows association** (`UseShellExecute`), not by hard-starting `Connectivity.VaultPro.exe` on every navigation. Older direct `Process.Start(exe, path)` calls remain in source as comments for comparison.
 
+## Vault SDK sample with navigation
+
+The installed Vault SDK also ships a `HelloWorld` sample that includes navigation capabilities. It is not part of this solution; open it from the SDK installation:
+
+`C:\Program Files\Autodesk\Autodesk Vault <year> SDK\VS22\CSharp\HelloWorld\`
+
 ## Demo videos
 
 Solution-level videos (repo root / Solution Items): `Vault-API-Sample-NavigateToVaultExplorer.mp4`, `Vault-API-Sample-NavigateToThinClient.mp4`.
