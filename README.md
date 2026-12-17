@@ -51,7 +51,7 @@ PowerShell scripts are deprecated, as .NET Core/PowerShell 7.2+  no longer allow
 
 - **[Developer Guide.md](Developer%20Guide.md)** — recommended starting point for new developers
 - **[Navigation samples](Vault-API-C%23-Samples/Navigation/README.md)** — Vault Explorer (`.acr`) vs Thin Client; registry template for `.acr` file association
-- `Autodesk Vault SDK/` — API reference XML documentation for Vault SDK assemblies
+- **Vault SDK samples** — the installed SDK ships its own samples (for example `HelloWorld` with navigation capabilities) under `C:\Program Files\Autodesk\Autodesk Vault <year> SDK\VS22\CSharp\`
 - **Solution Items** — demo videos for navigation samples (`Vault-API-Sample-NavigateToVaultExplorer.mp4`, `Vault-API-Sample-NavigateToThinClient.mp4`)
 
 
